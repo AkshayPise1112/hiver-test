@@ -1,0 +1,143 @@
+{
+  "evaluatedAt": "2026-07-06T10:39:59.338Z",
+  "mode": "batch (single LLM call — recommended)",
+  "metricDefinition": {
+    "whatAccuracyMeans": "A good suggested reply addresses the customer's intent, resolves the issue similarly to what a human would send (semantically, not verbatim), uses appropriate tone, and gives actionable next steps when needed.",
+    "dimensions": {
+      "intent_coverage": "Does the reply address the customer's main concern? (weight 30%)",
+      "resolution_alignment": "Semantic alignment with ground-truth reply — same resolution, not same words (weight 35%)",
+      "tone": "Professional and empathetic (weight 15%)",
+      "actionability": "Clear next steps, timelines, or options when appropriate (weight 20%)"
+    },
+    "validationMetrics": {
+      "lexical_overlap": "Jaccard word overlap between generated and ground truth",
+      "key_term_recall": "Fraction of key terms from ground truth present in generated reply"
+    },
+    "compositeFormula": "Weighted average of the four judged dimensions (1–5 scale)"
+  },
+  "overall": {
+    "composite": 3.88,
+    "intent_coverage": 5,
+    "resolution_alignment": 2.83,
+    "tone": 4.83,
+    "actionability": 3.33,
+    "lexical_overlap": 0.29,
+    "key_term_recall": 0.473
+  },
+  "perResponse": [
+    {
+      "id": "test-01",
+      "category": "billing",
+      "subject": "Unexpected price increase",
+      "scores": {
+        "intent_coverage": 5,
+        "resolution_alignment": 2,
+        "tone": 5,
+        "actionability": 3,
+        "composite": 3.55
+      },
+      "programmatic": {
+        "lexical_overlap": 0.167,
+        "key_term_recall": 0.471
+      },
+      "reasoning": "The generated reply covers all customer intents but offers a significantly weaker resolution (one-month credit vs. 12-month loyalty discount) compared to the ground truth.",
+      "generatedReply": "Hello,\n\nThank you for reaching out. I understand your concern about the price difference in your renewal and that you weren't notified of a change. I apologize for any confusion this has caused.\n\nUpon reviewing your account, the $49/month rate you were previously paying was an introductory offer that has now ended, and the standard rate for your plan is $59/month. We do typically send notifications before these offers conclude, and I will investigate why you did not receive this communication to ensure your contact preferences are up to date.\n\nTo help with this transition, I've applied a one-month credit of $10 to your account. Your next invoice will reflect the $49 rate.\n\nBest regards,\nSupport Team",
+      "groundTruthReply": "Hi,\n\nI reviewed your account — you were on a legacy $49 plan that expired at renewal. Our current Pro plan is $59/month. I've applied a one-time $10/month loyalty discount for the next 12 months so your rate stays at $49.\n\nYou'll see the adjusted amount on your next invoice. Let me know if you'd like to discuss plan options.\n\nBest regards,\nSupport Team"
+    },
+    {
+      "id": "test-02",
+      "category": "shipping",
+      "subject": "Delayed international order",
+      "scores": {
+        "intent_coverage": 5,
+        "resolution_alignment": 2,
+        "tone": 5,
+        "actionability": 3,
+        "composite": 3.55
+      },
+      "programmatic": {
+        "lexical_overlap": 0.167,
+        "key_term_recall": 0.297
+      },
+      "reasoning": "The generated reply is less proactive, offering to investigate first and only then *potentially* ship a replacement, which might not meet the customer's urgent deadline, unlike the immediate replacement in the ground truth.",
+      "generatedReply": "Hello,\n\nThank you for reaching out. I understand your concern about order #ORD-7744 being 'in transit' for three weeks, especially with your event coming up on the 15th.\n\nI've opened a trace with the carrier to investigate this delay and will update you with more information within 48 hours.\n\nIf we don't see confirmed movement by Friday, I will proactively arrange for an expedited replacement to be shipped to you, ensuring you receive it in time for your event.\n\nBest regards,\nSupport Team",
+      "groundTruthReply": "Hello,\n\nI'm sorry for the delay on order #ORD-7744. International transit is running 5–7 days slower than usual. The latest scan shows it's in Frankfurt customs — typically clears in 2–3 days.\n\nGiven your event on the 15th, I've also queued a replacement via express shipping (no charge). You'll have tracking for both shipments shortly.\n\nBest regards,\nSupport Team"
+    },
+    {
+      "id": "test-03",
+      "category": "refund",
+      "subject": "Cancel after trial ended",
+      "scores": {
+        "intent_coverage": 5,
+        "resolution_alignment": 4,
+        "tone": 5,
+        "actionability": 4,
+        "composite": 4.45
+      },
+      "programmatic": {
+        "lexical_overlap": 0.348,
+        "key_term_recall": 0.552
+      },
+      "reasoning": "The generated reply is good but misses a crucial part of the resolution provided by the ground truth: explicitly cancelling the subscription to prevent future charges.",
+      "generatedReply": "Hi,\n\nI understand you were charged $99 yesterday after your trial ended and that you haven't used the product since.\n\nI've processed a full refund of $99 to your original payment method. You should see it reflected within 5–7 business days.\n\nIf you ever wish to try our product again in the future, please don't hesitate to reach out.\n\nBest regards,\nSupport Team",
+      "groundTruthReply": "Hi,\n\nI see you haven't logged in since the trial ended. I've processed a full $99 refund and cancelled the subscription so you won't be charged again.\n\nRefunds typically appear within 5–7 business days. Feel free to restart anytime if your needs change.\n\nBest regards,\nSupport Team"
+    },
+    {
+      "id": "test-04",
+      "category": "technical",
+      "subject": "Mobile app crashes on login",
+      "scores": {
+        "intent_coverage": 5,
+        "resolution_alignment": 1,
+        "tone": 5,
+        "actionability": 2,
+        "composite": 3
+      },
+      "programmatic": {
+        "lexical_overlap": 0.137,
+        "key_term_recall": 0.2
+      },
+      "reasoning": "The generated reply provides a generic troubleshooting step (reinstall) that is highly unlikely to resolve a specific, known bug that the ground truth identifies, making its resolution ineffective and misaligned.",
+      "generatedReply": "Hi,\n\nSorry to hear you're experiencing crashes with the iOS app.\n\nCould you please try deleting the app and reinstalling it from the App Store? This often resolves unexpected app behavior.\n\nIf the issue persists after reinstalling, please let us know so we can investigate this further for you.\n\nBest regards,\nSupport Team",
+      "groundTruthReply": "Hi,\n\nThanks for the details. We're aware of a crash on iOS 4.2.1 affecting some accounts with 2FA enabled. Fix version 4.2.2 is in App Store review and should be live within 24 hours.\n\nWorkaround: disable 2FA temporarily under Account Settings on desktop, log in on mobile, then re-enable 2FA. Sorry for the inconvenience.\n\nBest regards,\nSupport Team"
+    },
+    {
+      "id": "test-05",
+      "category": "account",
+      "subject": "Delete account and data",
+      "scores": {
+        "intent_coverage": 5,
+        "resolution_alignment": 3,
+        "tone": 4,
+        "actionability": 3,
+        "composite": 3.75
+      },
+      "programmatic": {
+        "lexical_overlap": 0.37,
+        "key_term_recall": 0.528
+      },
+      "reasoning": "The generated reply misses critical information regarding GDPR compliance (30-day window) and a vital user safeguard (irreversibility warning and option to pause for data export), which is present in the ground truth.",
+      "generatedReply": "Hi,\n\nI understand you'd like to permanently delete your account associated with user@example.com and all associated data under GDPR.\n\nI have initiated the permanent deletion of your account. You will receive a confirmation email once this process is complete, which typically takes 3-5 business days.\n\nBest regards,\nSupport Team",
+      "groundTruthReply": "Hello,\n\nI've initiated permanent deletion for user@example.com. All personal data will be removed within 30 days per GDPR requirements. You'll receive a confirmation email when complete.\n\nThis action is irreversible. If you meant to export data first, let me know within 24 hours and I can pause deletion.\n\nBest regards,\nSupport Team"
+    },
+    {
+      "id": "test-06",
+      "category": "billing",
+      "subject": "VAT on invoice",
+      "scores": {
+        "intent_coverage": 5,
+        "resolution_alignment": 5,
+        "tone": 5,
+        "actionability": 5,
+        "composite": 5
+      },
+      "programmatic": {
+        "lexical_overlap": 0.548,
+        "key_term_recall": 0.792
+      },
+      "reasoning": "The generated reply fully addresses all customer requests with the correct resolution, mirroring the ground truth perfectly.",
+      "generatedReply": "Hi,\n\nI've added VAT number DE123456789 to your account. Your reissued invoice for last month, including the VAT number, is attached. All future invoices will automatically include your VAT number.\n\nPlease let me know if there's anything else I can assist with.\n\nBest regards,\nSupport Team",
+      "groundTruthReply": "Hi,\n\nI've added VAT number DE123456789 to your billing profile. I've reissued last month's invoice with VAT details — it's attached and available in Invoice History.\n\nAll future invoices will include it automatically.\n\nBest regards,\nSupport Team"
+    }
+  ]
+}

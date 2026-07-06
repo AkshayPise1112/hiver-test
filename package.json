@@ -8,7 +8,10 @@
     "dev": "nodemon index.js",
     "generate-data": "node src/generate_dataset.js",
     "generate-replies": "node src/generate_replies.js",
-    "evaluate": "node src/evaluate.js"
+    "evaluate": "node src/evaluate.js",
+    "evaluate:offline": "node src/evaluate.js --offline",
+    "evaluate:slow": "node src/evaluate.js --one-by-one",
+    "pipeline": "node src/pipeline.js"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,158 @@
+{
+  "generatedAt": "2026-07-06T09:44:48.430Z",
+  "model": "gemini-2.5-flash",
+  "approach": "few-shot retrieval (top-3 similar training emails by Jaccard similarity) + Gemini generation",
+  "count": 6,
+  "results": [
+    {
+      "id": "test-01",
+      "category": "billing",
+      "subject": "Unexpected price increase",
+      "incomingEmail": "Hi, my renewal email says $59/month but I was paying $49. I wasn't notified of a price change. Can you explain and honor the old rate?",
+      "groundTruthReply": "Hi,\n\nI reviewed your account — you were on a legacy $49 plan that expired at renewal. Our current Pro plan is $59/month. I've applied a one-time $10/month loyalty discount for the next 12 months so your rate stays at $49.\n\nYou'll see the adjusted amount on your next invoice. Let me know if you'd like to discuss plan options.\n\nBest regards,\nSupport Team",
+      "generatedReply": "Hello,\n\nThank you for reaching out. I understand your concern about the price difference in your renewal and that you weren't notified of a change. I apologize for any confusion this has caused.\n\nUpon reviewing your account, the $49/month rate you were previously paying was an introductory offer that has now ended, and the standard rate for your plan is $59/month. We do typically send notifications before these offers conclude, and I will investigate why you did not receive this communication to ensure your contact preferences are up to date.\n\nTo help with this transition, I've applied a one-month credit of $10 to your account. Your next invoice will reflect the $49 rate.\n\nBest regards,\nSupport Team",
+      "examplesUsed": [
+        {
+          "id": "train-08",
+          "category": "technical",
+          "similarity": 0.07142857142857142
+        },
+        {
+          "id": "train-02",
+          "category": "shipping",
+          "similarity": 0.06666666666666667
+        },
+        {
+          "id": "train-06",
+          "category": "billing",
+          "similarity": 0.04
+        }
+      ]
+    },
+    {
+      "id": "test-02",
+      "category": "shipping",
+      "subject": "Delayed international order",
+      "incomingEmail": "Order #ORD-7744 to Germany has been 'in transit' for 3 weeks. I need it for an event on the 15th. Is it lost?",
+      "groundTruthReply": "Hello,\n\nI'm sorry for the delay on order #ORD-7744. International transit is running 5–7 days slower than usual. The latest scan shows it's in Frankfurt customs — typically clears in 2–3 days.\n\nGiven your event on the 15th, I've also queued a replacement via express shipping (no charge). You'll have tracking for both shipments shortly.\n\nBest regards,\nSupport Team",
+      "generatedReply": "Hello,\n\nThank you for reaching out. I understand your concern about order #ORD-7744 being 'in transit' for three weeks, especially with your event coming up on the 15th.\n\nI've opened a trace with the carrier to investigate this delay and will update you with more information within 48 hours.\n\nIf we don't see confirmed movement by Friday, I will proactively arrange for an expedited replacement to be shipped to you, ensuring you receive it in time for your event.\n\nBest regards,\nSupport Team",
+      "examplesUsed": [
+        {
+          "id": "train-02",
+          "category": "shipping",
+          "similarity": 0.12
+        },
+        {
+          "id": "train-07",
+          "category": "shipping",
+          "similarity": 0.08695652173913043
+        },
+        {
+          "id": "train-06",
+          "category": "billing",
+          "similarity": 0.047619047619047616
+        }
+      ]
+    },
+    {
+      "id": "test-03",
+      "category": "refund",
+      "subject": "Cancel after trial ended",
+      "incomingEmail": "I forgot to cancel before my trial ended and was charged $99 yesterday. I haven't used the product since the trial. Please refund.",
+      "groundTruthReply": "Hi,\n\nI see you haven't logged in since the trial ended. I've processed a full $99 refund and cancelled the subscription so you won't be charged again.\n\nRefunds typically appear within 5–7 business days. Feel free to restart anytime if your needs change.\n\nBest regards,\nSupport Team",
+      "generatedReply": "Hi,\n\nI understand you were charged $99 yesterday after your trial ended and that you haven't used the product since.\n\nI've processed a full refund of $99 to your original payment method. You should see it reflected within 5–7 business days.\n\nIf you ever wish to try our product again in the future, please don't hesitate to reach out.\n\nBest regards,\nSupport Team",
+      "examplesUsed": [
+        {
+          "id": "train-03",
+          "category": "refund",
+          "similarity": 0.17391304347826086
+        },
+        {
+          "id": "train-01",
+          "category": "billing",
+          "similarity": 0.08
+        },
+        {
+          "id": "train-09",
+          "category": "refund",
+          "similarity": 0.07407407407407407
+        }
+      ]
+    },
+    {
+      "id": "test-04",
+      "category": "technical",
+      "subject": "Mobile app crashes on login",
+      "incomingEmail": "The iOS app crashes immediately after I enter my password. Version 4.2.1 on iPhone 15. Desktop works fine.",
+      "groundTruthReply": "Hi,\n\nThanks for the details. We're aware of a crash on iOS 4.2.1 affecting some accounts with 2FA enabled. Fix version 4.2.2 is in App Store review and should be live within 24 hours.\n\nWorkaround: disable 2FA temporarily under Account Settings on desktop, log in on mobile, then re-enable 2FA. Sorry for the inconvenience.\n\nBest regards,\nSupport Team",
+      "generatedReply": "Hi,\n\nSorry to hear you're experiencing crashes with the iOS app.\n\nCould you please try deleting the app and reinstalling it from the App Store? This often resolves unexpected app behavior.\n\nIf the issue persists after reinstalling, please let us know so we can investigate this further for you.\n\nBest regards,\nSupport Team",
+      "examplesUsed": [
+        {
+          "id": "train-05",
+          "category": "account",
+          "similarity": 0.04
+        },
+        {
+          "id": "train-04",
+          "category": "technical",
+          "similarity": 0.03571428571428571
+        },
+        {
+          "id": "train-12",
+          "category": "technical",
+          "similarity": 0.034482758620689655
+        }
+      ]
+    },
+    {
+      "id": "test-05",
+      "category": "account",
+      "subject": "Delete account and data",
+      "incomingEmail": "Please permanently delete my account and all associated data under GDPR. Email: user@example.com.",
+      "groundTruthReply": "Hello,\n\nI've initiated permanent deletion for user@example.com. All personal data will be removed within 30 days per GDPR requirements. You'll receive a confirmation email when complete.\n\nThis action is irreversible. If you meant to export data first, let me know within 24 hours and I can pause deletion.\n\nBest regards,\nSupport Team",
+      "generatedReply": "Hi,\n\nI understand you'd like to permanently delete your account associated with user@example.com and all associated data under GDPR.\n\nI have initiated the permanent deletion of your account. You will receive a confirmation email once this process is complete, which typically takes 3-5 business days.\n\nBest regards,\nSupport Team",
+      "examplesUsed": [
+        {
+          "id": "train-10",
+          "category": "account",
+          "similarity": 0.047619047619047616
+        },
+        {
+          "id": "train-12",
+          "category": "technical",
+          "similarity": 0.034482758620689655
+        },
+        {
+          "id": "train-01",
+          "category": "billing",
+          "similarity": 0
+        }
+      ]
+    },
+    {
+      "id": "test-06",
+      "category": "billing",
+      "subject": "VAT on invoice",
+      "incomingEmail": "Our invoices are missing our VAT number (DE123456789). Can you add it and reissue last month's invoice?",
+      "groundTruthReply": "Hi,\n\nI've added VAT number DE123456789 to your billing profile. I've reissued last month's invoice with VAT details — it's attached and available in Invoice History.\n\nAll future invoices will include it automatically.\n\nBest regards,\nSupport Team",
+      "generatedReply": "Hi,\n\nI've added VAT number DE123456789 to your account. Your reissued invoice for last month, including the VAT number, is attached. All future invoices will automatically include your VAT number.\n\nPlease let me know if there's anything else I can assist with.\n\nBest regards,\nSupport Team",
+      "examplesUsed": [
+        {
+          "id": "train-06",
+          "category": "billing",
+          "similarity": 0.09523809523809523
+        },
+        {
+          "id": "train-09",
+          "category": "refund",
+          "similarity": 0.07692307692307693
+        },
+        {
+          "id": "train-05",
+          "category": "account",
+          "similarity": 0.041666666666666664
+        }
+      ]
+    }
+  ]
+}
